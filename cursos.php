@@ -2,17 +2,15 @@
 
 declare(strict_types=1);
 
-$cursos = [
-    'Introdução ao PHP',
-    'DDD com PHP',
-    'Estruturas de dados em PHP',
-];
+require_once 'vendor/autoload.php';
 
-$cursosOO = [
-    'Orientação a objetos com PHP',
-    'Object Calisthenics',
-];
+use App\Course;
 
-$newArray = array_merge($cursos, $cursosOO);
+$course = new Course('Introdução ao PHP');
+$course->addChange('Adicionado o curso de Introdução ao PHP');
+$course->addChange('Adicionado o curso de DDD com PHP');
+$course->addChange('Adicionado o curso de Estruturas de dados em PHP');
 
-var_dump($newArray);
+foreach ($course->getChanges() as $change) {
+    echo $change . PHP_EOL;
+}
