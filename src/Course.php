@@ -6,19 +6,19 @@ namespace App;
 
 use SplStack;
 use SplQueue;
-use SplDoublyLinkedList;
+use SplObjectStorage;
 
 class Course
 {
     private SplStack $changes;
     private SplQueue $studentsWaitingList;
-    private SplDoublyLinkedList $enrolledStudents;
+    private SplObjectStorage $enrolledStudents;
 
     public function __construct(public string $name) 
     {
         $this->changes = new SplStack();
         $this->studentsWaitingList = new SplQueue();
-        $this->enrolledStudents = new SplDoublyLinkedList();
+        $this->enrolledStudents = new SplObjectStorage();
     }
 
     public function addChange(string $change): void
@@ -43,10 +43,10 @@ class Course
 
     public function enrollStudent(Student $student): void
     {
-        $this->enrolledStudents->push($student);
+        $this->enrolledStudents->offsetSet($student);
     }
 
-    public function getEnrolledStudents(): SplDoublyLinkedList
+    public function getEnrolledStudents(): SplObjectStorage
     {
         return clone $this->enrolledStudents;
     }
