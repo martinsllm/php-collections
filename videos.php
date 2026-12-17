@@ -5,27 +5,20 @@ declare(strict_types=1);
 require_once __DIR__ . '/vendor/autoload.php';
 
 use App\Video;
-use App\WatchedVideoMaxHeap;
+use Ds\Map;
 
 $video1 = new Video('Arrays PHP');
 $video2 = new Video('Conjuntos em PHP');
 $video3 = new Video('Programação Orientada a Objetos em PHP');
 
-$watchedVideos = new SplObjectStorage();
+$watchedVideos = new Map();
 
-$watchedVideos[$video1] = new DateTimeImmutable('2026-12-15');
+$watchedVideos[$video1] = new DateTimeImmutable('2026-12-13');
 $watchedVideos[$video2] = new DateTimeImmutable('2026-12-16');
 $watchedVideos[$video3] = new DateTimeImmutable('2026-12-14');
 
-$heap = new WatchedVideoMaxHeap();
+$sorted = $watchedVideos->sorted(fn($a, $b) => $b <=> $a);
 
-foreach ($watchedVideos as $video) {
-    $heap->insert([
-        'video' => $video,
-        'date' => $watchedVideos[$video],
-    ]);
-}
-
-foreach ($heap as $item) {
-    echo $item['video']->title . ' - ' . $item['date']->format('d/m/Y') . PHP_EOL;
+foreach ($sorted as $video => $date) {
+    echo $video->title . ' - ' . $date->format('d/m/Y') . PHP_EOL;
 }

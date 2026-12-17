@@ -4,21 +4,21 @@ declare(strict_types=1);
 
 namespace App;
 
-use SplStack;
-use SplQueue;
-use SplObjectStorage;
+use Ds\Stack;
+use Ds\Queue;
+use Ds\Set;
 
 class Course
 {
-    private SplStack $changes;
-    private SplQueue $studentsWaitingList;
-    private SplObjectStorage $enrolledStudents;
+    private Stack $changes;
+    private Queue $studentsWaitingList;
+    private Set $enrolledStudents;
 
     public function __construct(public string $name) 
     {
-        $this->changes = new SplStack();
-        $this->studentsWaitingList = new SplQueue();
-        $this->enrolledStudents = new SplObjectStorage();
+        $this->changes = new Stack();
+        $this->studentsWaitingList = new Queue();
+        $this->enrolledStudents = new Set();
     }
 
     public function addChange(string $change): void
@@ -26,28 +26,28 @@ class Course
         $this->changes->push($change);
     }
 
-    public function getChanges(): SplStack
+    public function getChanges(): Stack
     {
-        return clone $this->changes;
+        return $this->changes->copy();
     }
 
     public function addStudentToWaitingList(Student $student): void
     {
-        $this->studentsWaitingList->enqueue($student);
+        $this->studentsWaitingList->push($student);
     }
 
-    public function getStudentsWaitingList(): SplQueue
+    public function getStudentsWaitingList(): Queue
     {
-        return clone $this->studentsWaitingList;
+        return $this->studentsWaitingList->copy();
     }
 
     public function enrollStudent(Student $student): void
     {
-        $this->enrolledStudents->offsetSet($student);
+        $this->enrolledStudents->add($student);
     }
 
-    public function getEnrolledStudents(): SplObjectStorage
+    public function getEnrolledStudents(): Set
     {
-        return clone $this->enrolledStudents;
+        return $this->enrolledStudents->copy();
     }
 }
