@@ -16,6 +16,8 @@ $student1 = new Student('João');
 $student2 = new Student('Maria');
 $student3 = new Student('Pedro');
 
+$course->removeLastChange();
+
 foreach ($course->getChanges() as $change) {
     echo $change . PHP_EOL;
 }

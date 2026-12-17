@@ -31,6 +31,11 @@ class Course
         return $this->changes->copy();
     }
 
+    public function removeLastChange(): void
+    {
+        $this->changes->pop();
+    }
+
     public function addStudentToWaitingList(Student $student): void
     {
         $this->studentsWaitingList->push($student);
